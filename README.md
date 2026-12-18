@@ -8,7 +8,7 @@ The model chooses one set of arcs to remove within a shared budget. Each **follo
 
 This project compares a full mixed-integer formulation with column-and-constraint generation (CCG) on synthetic networks. The full model represents every follower from the start. CCG adds a follower only when its response shows that the current plan leaves more flow than the model predicts.
 
-[Mathematical model](MODEL.md) · [Interactive example](example.ipynb) · [Verified runs](results/comparison.csv) · [Original study](results/archive.csv)
+[Project brief](PROJECT.md) · [Mathematical model](MODEL.md) · [Interactive example](example.ipynb) · [Verified runs](results/comparison.csv) · [Original study](results/archive.csv)
 
 ## What the benchmarks show
 
