@@ -2,7 +2,9 @@
 
 **IE 3056 — Optimization Under Uncertainty · Final project · Spring 2025**
 
-A planner can remove a limited set of arcs from a directed network. Each follower sees the same remaining arcs but has different capacities. Which single removal plan minimizes the **largest flow any follower can still send**?
+**What changes when a network has more than one capacity scenario?** The classical maximum-flow interdiction problem uses one set of capacities. This extension keeps the directed graph, source, and sink fixed, but gives the arcs different capacities in each scenario.
+
+The model chooses one set of arcs to remove within a shared budget. Each **follower** is a separate maximum-flow calculation under one capacity scenario, using the same remaining arcs. The model minimizes the **largest remaining flow across scenarios**, not the average. In the worked example, the scenario flows are 28, 26, and 28, so the objective is 28.
 
 This project compares a full mixed-integer formulation with column-and-constraint generation (CCG) on synthetic networks. The full model represents every follower from the start. CCG adds a follower only when its response shows that the current plan leaves more flow than the model predicts.
 
