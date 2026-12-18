@@ -50,7 +50,7 @@ The solver passes the remaining time allowance to each master solve. Model const
 
 The synthetic benchmark studies discrete follower capacities, complete knowledge of the scenarios and one fixed removal decision. It does not model repeated decisions or changes to the graph over time.
 
-## Selected references from the final report
+## Selected references
 
 - R. Wood (1993). *Deterministic network interdiction*. Mathematical and Computer Modelling, 17(2), 1–18.
 - B. Zeng and L. Zhao (2013). *Solving two-stage robust optimization problems using a column-and-constraint generation method*. Operations Research Letters, 41(5), 457–461.
