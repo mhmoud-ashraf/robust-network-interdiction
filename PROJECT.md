@@ -1,31 +1,24 @@
-# Project brief: Maximum flow network interdiction with many followers
+# When a smaller optimization model is not faster
 
-**IE 3056: Optimization Under Uncertainty · Final project · Spring 2025**
+**IE 3056: Optimization Under Uncertainty · Spring 2025**
 
-Adapted from the course report and presentation. The experiments use synthetic graphs.
+I used this course project to test a practical trade-off: is it better to give a solver every scenario up front, or to start with a smaller model and add scenarios as needed? I compared a full mixed-integer model with column-and-constraint generation (CCG) on synthetic maximum-flow benchmarks. Both methods found the same objective in all 200 rerun cases.
 
-[Repository overview](README.md) · [Worked notebook](example.ipynb) · [Mathematical model](MODEL.md)
+## CCG won more often, but lost on average
 
-## Research question
+| Synthetic graph family | Cases where CCG was faster | Average time saved when CCG won | Average time added when CCG lost |
+| --- | ---: | ---: | ---: |
+| 42 nodes | 48 of 80 | 5.4 ms | 16.1 ms |
+| 87 nodes | 78 of 120 | 17.6 ms | 78.3 ms |
 
-Can column-and-constraint generation (CCG) reach the same optimum as the full mixed-integer model without including every capacity scenario in the optimization model from the start?
+Calculated from the paired wall times in [the rerun data](results/comparison.csv). CCG was faster on most cases in both families. But its slower runs cost more time than its faster runs saved, so the full model had the lower **mean** runtime in both families. These are short solves from one benchmark run; the exact timing differences can vary by machine and solver version.
 
-A *follower* is a maximum-flow calculation under one capacity scenario. Scenarios share the same graph and the same first-stage decision. They are alternatives, not simultaneous users of the network. The robust objective uses the largest scenario flow, not the average.
+## What got smaller?
 
-## Algorithm outline
+On the 40 cases with 12 capacity scenarios, CCG included an average of **2.7 of 12** in the final optimization model. It still evaluated each candidate across all scenarios. That distinction matters: the number of scenarios in the final model does not count the earlier solves or the scenario checks. The benchmark records total wall time, so it cannot isolate which of those costs explains each slower run.
 
-The **full model** includes every scenario from the start and solves one mixed-integer program. **CCG** solves a series of smaller models. Its key distinction is that *which scenarios are in the model* and *which scenarios are checked* are two different things:
+## What I would test next
 
-1. Solve the restricted model to obtain a lower bound; omitting scenarios relaxes the full problem.
-2. Check the candidate decision against **all** scenarios. Its objective provides a feasible upper bound; retain the best upper bound seen.
-3. If the bounds agree, the objective is certified. Otherwise the restricted model needs another scenario block before the next solve.
+The original large runs showed promising feasible solutions for CCG, but the two methods did not run for equal elapsed times and their bounds had not closed. A stronger follow-up would give both methods the same wall-clock budget and compare how their best feasible objectives and certified bounds improve over time. That would show whether one method finds a good solution earlier, proves its quality sooner, or both.
 
-The [model guide](MODEL.md#column-and-constraint-generation) gives the formal method. The [worked notebook](example.ipynb) shows how to read the bounds in a small synthetic example.
-
-## What the experiments establish
-
-- **Agreement on the reruns.** Both methods reached the same objective on 200 cases across the 42-node and 87-node families. The full model was faster on average in both families.
-- **Smaller models are not the same as faster runs.** On the 40 cases with 12 followers, CCG kept an average of 2.7 followers in its final model. It still checked every scenario after each solve.
-- **The larger runs are archival evidence.** Some CCG runs found better feasible solutions, but unequal elapsed times and unclosed bounds mean these runs do not establish an equal-time speedup or prove optimality.
-
-See the [rerun data](results/comparison.csv), [bound histories](results/history.csv), and [archived results](results/archive.csv).
+[Repository overview](README.md) · [Worked example](example.ipynb) · [Algorithm and formulation](MODEL.md) · [Archived large runs](results/archive.csv)
