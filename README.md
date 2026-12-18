@@ -8,9 +8,20 @@ This project compares a full mixed-integer formulation with column-and-constrain
 
 [Mathematical model](MODEL.md) · [Interactive example](example.ipynb) · [Verified runs](results/comparison.csv) · [Original study](results/archive.csv)
 
-## How many followers does the solver need?
+## What the benchmarks show
 
-On the 87-node networks with 12 followers, CCG needed **2.7 followers on average** in its final master problem across 40 cases. It still evaluated every follower after each solve. Both methods agreed with the original objective values in all 200 rerun cases.
+**Both methods matched the original objectives in all 200 rerun cases.** The full model was faster on average in both rerun families, even though CCG often used fewer followers in the final master problem.
+
+| Synthetic networks | Cases | Full model mean wall time | CCG mean wall time |
+| --- | ---: | ---: | ---: |
+| 42 nodes | 80 | 0.0176 s | 0.0208 s |
+| 87 nodes | 120 | 0.0776 s | 0.0935 s |
+
+These are averages from the [recorded reruns](results/comparison.csv), not a claim about performance on larger networks.
+
+### How many followers does the solver need?
+
+On the 87-node networks with 12 followers, CCG needed **2.7 followers on average** in its final master problem across 40 cases. It still evaluated every follower after each solve.
 
 ![The verified example closes its bounds at 28 after three iterations. In the archived large runs at budget 500, CCG recorded smaller feasible flows than the full model.](results/comparison.svg)
 
